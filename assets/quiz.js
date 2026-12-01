@@ -22,6 +22,7 @@
     return a && a.id && a.token ? a : null;
   }
   function saveAttempt(a) { const s = JSON.stringify({ id: a.id, token: a.token }); lsSet(LS_ATT, s); setCookie(LS_ATT, s); }
+  function clearAttempt() { try { localStorage.removeItem(LS_ATT); } catch (e) {} document.cookie = LS_ATT + '=; max-age=0; path=/; SameSite=Lax'; }
 
   // ------------------------------------------------ telas
   function show(id) {
@@ -266,13 +267,24 @@
   // ------------------------------------------------ resultado
   function showAnnul(r) {
     $('aWhy').textContent = (r && (r.motivo)) || 'Saída da página detectada';
-    $('aNome').textContent = (r && r.nome) ? r.nome : '';
+    $('aNome').textContent = ((r && r.nome) ? r.nome : '') + (r && r.numero > 1 ? ' · ' + r.numero + 'ª tentativa' : '');
+    lastName = (r && r.nome) || lastName;
     show('scrAnnul');
   }
+  let lastName = '';
+  // refazer: volta para a tela inicial com o nome já preenchido
+  document.querySelectorAll('.redo').forEach(b => b.addEventListener('click', () => {
+    clearAttempt();
+    S.att = null; S.ending = false; S.armed = false;
+    document.body.classList.remove('blurred');
+    $('nome').value = lastName; $('aceite').checked = false; $('startErr').textContent = ''; $('nomeErr').textContent = '';
+    updStartBtn(); show('scrStart');
+  }));
   function showResult(r) {
     if (!r) return;
+    lastName = r.nome || lastName;
     if (r.status === 'anulada_cola') { showAnnul(r); return; }
-    $('rNome').textContent = r.nome || '';
+    $('rNome').textContent = (r.nome || '') + (r.numero > 1 ? ' · ' + r.numero + 'ª tentativa' : '');
     $('rPct').textContent = (r.porcentagem || 0) + '%';
     $('rHits').textContent = (r.acertos || 0) + ' de ' + (r.total || 0) + ' acertos';
     const b = $('rBadge'); b.textContent = r.aprovado ? 'APROVADO' : 'REPROVADO'; b.className = 'badge ' + (r.aprovado ? 'ok' : 'no');
