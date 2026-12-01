@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0E2A3B">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel – Avaliação NR-22</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=1">
+<style>
+body{font-size:16px}
+.wrap{max-width:1180px}
+.top{max-width:1180px}
+.login{max-width:420px;margin:30px auto}
+.login h1{font-size:30px;text-transform:uppercase}
+.login .field{margin-top:14px}
+.login .field input{font-size:17px;padding:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
+.tabs button{border:0;background:#fff;color:var(--navy);font-weight:800;padding:10px 14px;border-radius:8px;box-shadow:var(--shadow)}
+.tabs button.on{background:var(--navy);color:#fff}
+.tabs .sp{flex:1}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{background:#fff;border-radius:10px;padding:14px 16px;box-shadow:var(--shadow);border-left:6px solid var(--teal)}
+.kpi span{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--text2)}
+.kpi b{font-family:"Oswald",sans-serif;font-size:34px;line-height:1.1}
+.kpi.y{border-left-color:var(--yellow)}.kpi.r{border-left-color:var(--red)}.kpi.n{border-left-color:var(--navy)}
+.panel{background:#fff;border-radius:10px;box-shadow:var(--shadow);padding:16px;margin:14px 0}
+.panel h2{font-size:22px;text-transform:uppercase;margin-bottom:10px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:12px}
+.filters label{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text2);display:flex;flex-direction:column;gap:4px}
+.filters input,.filters select{padding:9px 10px;border:2px solid var(--line);border-radius:8px;font-size:15px;background:#fff;color:var(--navy)}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{text-align:left;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--text2);border-bottom:2px solid var(--line);padding:8px 8px;white-space:nowrap}
+.tbl th.sort{cursor:pointer}
+.tbl td{border-bottom:1px solid #eee;padding:9px 8px;vertical-align:top}
+.tbl tr.click{cursor:pointer}.tbl tr.click:hover td{background:#faf8f3}
+.scroll{overflow-x:auto}
+.pill{display:inline-block;font-weight:800;font-size:12px;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.pill.ap{background:var(--ok-bg);color:var(--teal-d)}.pill.rp{background:var(--red-bg);color:var(--red)}
+.pill.an{background:var(--red);color:#fff}.pill.te{background:#FFF3CD;color:#7a5a00}.pill.ea{background:#E8EEF2;color:var(--navy)}.pill.lb{background:#eee;color:#555}
+.qstat{border-top:1px solid #eee;padding:12px 0}
+.qstat:first-of-type{border-top:0}
+.qstat .t{font-weight:700}
+.bars{display:grid;grid-template-columns:28px 1fr 64px;gap:6px 10px;align-items:center;margin-top:8px;font-size:14px}
+.bars .bk{background:#eee;border-radius:4px;height:16px;overflow:hidden}
+.bars .bk i{display:block;height:100%;background:var(--navy)}
+.bars .ok i{background:var(--teal)}
+.bars .lt{font-weight:800}
+.acc{display:flex;align-items:center;gap:10px;margin-top:6px;font-weight:700}
+.acc .bk{flex:1;background:#eee;border-radius:4px;height:12px;overflow:hidden;max-width:360px}
+.acc .bk i{display:block;height:100%;background:var(--yellow)}
+.qedit{border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0;background:#fff}
+.qedit.off{opacity:.6}
+.qedit textarea,.qedit input[type=text]{width:100%;border:2px solid var(--line);border-radius:8px;padding:8px 10px;font-size:15px;color:var(--navy)}
+.qedit textarea{min-height:64px;resize:vertical}
+.qedit .alt{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center;margin-top:6px}
+.qedit .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.qedit .lbl{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text2)}
+.btn-s{padding:9px 14px;font-size:14px}
+.msg{font-weight:700;font-size:14px;margin-top:8px}.msg.ok{color:var(--teal-d)}.msg.er{color:var(--red)}
+.det-ev{margin:0;padding-left:18px}
+.modal .box.big{max-width:900px;max-height:90vh;overflow:auto;border-left-color:var(--teal)}
+.muted{color:var(--text2);font-size:14px}
+</style>
+</head>
+<body>
+<div class="stripe" aria-hidden="true"></div>
+<header class="top">
+  <div class="seal"><img src="../logos/vale.png" alt="Vale"><span class="sep"></span><img src="../logos/senai.png" alt="SENAI"></div>
+  <span class="tag">Painel administrativo · NR-22</span>
+</header>
+
+<main class="wrap">
+  <!-- login -->
+  <section id="vLogin" class="screen on">
+    <form class="card login" id="fLogin" autocomplete="off">
+      <h1>Acesso do administrador</h1>
+      <p class="muted">Avaliação – Marcação Topográfica e Cristas (NR-22)</p>
+      <div class="warn-box" id="cfgWarn" hidden>O Supabase ainda não foi configurado (arquivo config.js).</div>
+      <div class="field"><label for="lUser">Usuário</label><input id="lUser" autocomplete="username" required></div>
+      <div class="field"><label for="lPass">Senha</label><input id="lPass" type="password" autocomplete="current-password" required></div>
+      <button class="btn btn-y btn-full" type="submit" id="lBtn">ENTRAR</button>
+      <div class="msg er" id="lMsg" role="alert"></div>
+    </form>
+  </section>
+
+  <!-- painel -->
+  <section id="vApp" class="screen">
+    <div class="tabs" role="tablist">
+      <button class="on" data-tab="dash" type="button">Dashboard</button>
+      <button data-tab="tent" type="button">Tentativas</button>
+      <button data-tab="stat" type="button">Estatísticas</button>
+      <button data-tab="perg" type="button">Perguntas</button>
+      <button data-tab="conta" type="button">Conta</button>
+      <span class="sp"></span>
+      <button type="button" id="bRefresh">↻ Atualizar</button>
+      <button type="button" id="bPdf">PDF geral</button>
+      <button type="button" id="bCsv">CSV</button>
+    </div>
+
+    <div id="tab-dash" class="tabv">
+      <div class="cards" id="kpis"></div>
+      <div class="panel"><h2>Últimas tentativas</h2><div class="scroll"><table class="tbl" id="tLast"></table></div></div>
+    </div>
+
+    <div id="tab-tent" class="tabv" hidden>
+      <div class="panel">
+        <h2>Tentativas</h2>
+        <div class="filters">
+          <label>Buscar nome<input id="fNome" type="search" placeholder="Nome do aluno"></label>
+          <label>Status<select id="fStatus">
+            <option value="">Todos</option><option value="aprovado">Aprovado</option><option value="reprovado">Reprovado</option>
+            <option value="anulada_cola">Anulado por cola</option><option value="tempo_esgotado">Tempo esgotado</option>
+            <option value="em_andamento">Em andamento</option><option value="liberada">Liberada (nova tentativa)</option></select></label>
+          <label>De<input id="fDe" type="date"></label>
+          <label>Até<input id="fAte" type="date"></label>
+          <label>Ordenar<select id="fOrd"><option value="data">Mais recentes</option><option value="nota_desc">Maior nota</option><option value="nota_asc">Menor nota</option><option value="nome">Nome (A–Z)</option></select></label>
+        </div>
+        <div class="scroll"><table class="tbl" id="tAll"></table></div>
+        <p class="muted">Clique em uma linha para ver o detalhe do aluno.</p>
+      </div>
+    </div>
+
+    <div id="tab-stat" class="tabv" hidden>
+      <div class="panel"><h2>Estatísticas por questão</h2><p class="muted">Considera as provas concluídas (finalizadas ou com tempo esgotado). Provas anuladas não entram. A barra verde é a alternativa correta.</p><div id="stats"></div></div>
+    </div>
+
+    <div id="tab-perg" class="tabv" hidden>
+      <div class="panel">
+        <h2>Perguntas</h2>
+        <p class="muted">Perguntas desativadas não aparecem nas novas provas. Mudanças não afetam provas já concluídas, só o texto exibido na correção.</p>
+        <button class="btn btn-t btn-s" type="button" id="bAddQ">+ Adicionar pergunta</button>
+        <div id="qList"></div>
+      </div>
+    </div>
+
+    <div id="tab-conta" class="tabv" hidden>
+      <div class="panel" style="max-width:460px">
+        <h2>Alterar senha</h2>
+        <form id="fPass" autocomplete="off">
+          <div class="field"><label for="pAtual">Senha atual</label><input id="pAtual" type="password" autocomplete="current-password" required></div>
+          <div class="field" style="margin-top:10px"><label for="pNova">Nova senha (mín. 6 caracteres)</label><input id="pNova" type="password" autocomplete="new-password" required minlength="6"></div>
+          <div class="field" style="margin-top:10px"><label for="pNova2">Repita a nova senha</label><input id="pNova2" type="password" autocomplete="new-password" required minlength="6"></div>
+          <button class="btn btn-y btn-full" type="submit">SALVAR NOVA SENHA</button>
+          <div class="msg" id="pMsg" role="alert"></div>
+        </form>
+      </div>
+      <div class="panel" style="max-width:460px"><h2>Sessão</h2><button class="btn btn-o" type="button" id="bLogout">Sair do painel</button></div>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="mDet" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="box big">
+    <h3 id="dTitle">Detalhe</h3>
+    <div id="dBody"></div>
+    <div class="acts">
+      <button class="btn btn-o btn-s" type="button" id="dRelease">Liberar nova tentativa</button>
+      <button class="btn btn-t btn-s" type="button" id="dPdf">PDF individual</button>
+      <button class="btn btn-y btn-s" type="button" id="dClose">Fechar</button>
+    </div>
+  </div>
+</div>
+<div class="modal" id="mConf" role="dialog" aria-modal="true">
+  <div class="box"><h3 id="cTitle">Confirmar</h3><p id="cText"></p>
+    <div class="acts"><button class="btn btn-o" type="button" id="cNo">Cancelar</button><button class="btn btn-y" type="button" id="cYes">Confirmar</button></div></div>
+</div>
+
+<!-- jsPDF 2.5.1 e jsPDF-AutoTable 3.8.2 (licença MIT), guardados no próprio site -->
+<script src="../assets/vendor/jspdf.umd.min.js" defer></script>
+<script src="../assets/vendor/jspdf.plugin.autotable.min.js" defer></script>
+<script src="../config.js?v=1" defer></script>
+<script src="../assets/api.js?v=1" defer></script>
+<script src="../assets/admin.js?v=1" defer></script>
+</body>
+</html>

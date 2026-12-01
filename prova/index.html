@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E2A3B">
+<meta name="robots" content="noindex">
+<title>Avaliação NR-22 – Marcação Topográfica e Cristas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=1">
+</head>
+<body>
+<div class="stripe" aria-hidden="true"></div>
+<header class="top">
+  <div class="seal"><img src="logos/vale.png" alt="Vale"><span class="sep"></span><img src="logos/senai.png" alt="SENAI"></div>
+  <span class="tag">Projeto NR-22</span>
+</header>
+
+<main>
+  <!-- carregando -->
+  <section id="scrLoading" class="screen on"><div class="wrap"><p class="loading">Carregando…</p></div></section>
+
+  <!-- tela inicial -->
+  <section id="scrStart" class="screen">
+    <div class="wrap">
+      <div class="hero">
+        <div class="hero-text">
+          <span class="kicker">SENAI × Vale</span>
+          <h1>Marcação Topográfica e Cristas</h1>
+          <p class="sub">Avaliação – Projeto NR-22</p>
+        </div>
+        <svg viewBox="0 0 800 330" role="img" aria-label="Cava de mina a céu aberto em bancadas, com a linha das cristas marcada em amarelo e bandeirinhas">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E2A3B"/><stop offset="1" stop-color="#123a4f"/></linearGradient>
+          </defs>
+          <rect width="800" height="330" fill="url(#sky)"/>
+          <!-- terreno -->
+          <path d="M0 70 L800 70 L800 330 L0 330 Z" fill="#5b4a3a"/>
+          <!-- bancadas (de cima para baixo) -->
+          <path d="M20 70 L780 70 L748 110 L52 110 Z" fill="#7a6450"/>
+          <path d="M52 110 L748 110 L730 120 L70 120 Z" fill="#9b8268"/>
+          <path d="M70 120 L730 120 L698 160 L102 160 Z" fill="#6c5846"/>
+          <path d="M102 160 L698 160 L680 170 L120 170 Z" fill="#9b8268"/>
+          <path d="M120 170 L680 170 L648 210 L152 210 Z" fill="#5f4d3d"/>
+          <path d="M152 210 L648 210 L630 220 L170 220 Z" fill="#9b8268"/>
+          <path d="M170 220 L630 220 L598 260 L202 260 Z" fill="#544435"/>
+          <path d="M202 260 L598 260 L580 270 L220 270 Z" fill="#9b8268"/>
+          <path d="M220 270 L580 270 L548 310 L252 310 Z" fill="#4a3c2f"/>
+          <!-- fundo da cava com água -->
+          <path d="M252 310 L548 310 L548 330 L252 330 Z" fill="#00837E"/>
+          <path d="M290 318 L510 318" stroke="#5fc4bf" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+          <!-- linha das cristas -->
+          <g stroke="#F2B705" stroke-width="3.5" fill="none" stroke-linecap="round">
+            <path d="M20 70 L780 70"/>
+            <path d="M70 120 L730 120"/>
+            <path d="M120 170 L680 170"/>
+            <path d="M170 220 L630 220"/>
+            <path d="M220 270 L580 270"/>
+          </g>
+          <!-- bandeirinhas nos marcos -->
+          <g fill="#F2B705" stroke="#F5F3EE" stroke-width="1.5">
+            <path d="M120 70 V44" /><path d="M120 44 L138 50 L120 56 Z" stroke="none"/>
+            <path d="M400 70 V44" /><path d="M400 44 L418 50 L400 56 Z" stroke="none"/>
+            <path d="M680 70 V44" /><path d="M680 44 L698 50 L680 56 Z" stroke="none"/>
+            <path d="M200 120 V98" /><path d="M200 98 L215 103 L200 108 Z" stroke="none"/>
+            <path d="M600 120 V98" /><path d="M600 98 L615 103 L600 108 Z" stroke="none"/>
+            <path d="M300 170 V150" /><path d="M300 150 L313 154 L300 158 Z" stroke="none"/>
+            <path d="M500 170 V150" /><path d="M500 150 L513 154 L500 158 Z" stroke="none"/>
+            <path d="M400 220 V202" /><path d="M400 202 L412 206 L400 210 Z" stroke="none"/>
+          </g>
+          <!-- caminhão na rampa -->
+          <g transform="translate(560 252)">
+            <rect x="0" y="0" width="26" height="10" rx="2" fill="#F2B705"/>
+            <rect x="18" y="-6" width="10" height="8" rx="1.5" fill="#F2B705"/>
+            <circle cx="6" cy="12" r="3.5" fill="#0E2A3B"/><circle cx="22" cy="12" r="3.5" fill="#0E2A3B"/>
+          </g>
+        </svg>
+      </div>
+
+      <form class="card" id="startForm" autocomplete="off" novalidate>
+        <div class="warn-box" id="cfgWarn" hidden>O sistema ainda não foi configurado. Avise o professor.</div>
+        <div class="field">
+          <label for="nome">Nome completo</label>
+          <input id="nome" name="nome" type="text" inputmode="text" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="120" placeholder="Ex.: Maria da Silva Souza" required>
+          <div class="hint">Use seu nome e sobrenome, sem números.</div>
+          <div class="err" id="nomeErr" role="alert"></div>
+        </div>
+
+        <div class="rules">
+          <h2>Regras da avaliação</h2>
+          <ul>
+            <li><span class="ic">1</span><span><b id="rQtd">7 questões</b> de múltipla escolha (A, B, C, D)</span></li>
+            <li><span class="ic">2</span><span>Tempo: <b>10 minutos</b></span></li>
+            <li><span class="ic">3</span><span>Nota mínima para aprovação: <b>70%</b></span></li>
+            <li><span class="ic">4</span><span><b>Só uma tentativa</b> por pessoa</span></li>
+          </ul>
+          <div class="callout">Sair da página, trocar de aba ou de aplicativo, sair da tela cheia ou tirar print = <b>prova ANULADA com nota 0</b>.</div>
+        </div>
+
+        <label class="check"><input type="checkbox" id="aceite"> Li e aceito as regras</label>
+        <button class="btn btn-y btn-full" id="btnStart" type="submit" disabled>INICIAR ATIVIDADE</button>
+        <div class="err" id="startErr" role="alert"></div>
+      </form>
+      <p class="footer">SENAI × Vale · Projeto NR-22</p>
+    </div>
+  </section>
+
+  <!-- prova -->
+  <section id="scrQuiz" class="screen">
+    <div class="qbar">
+      <div class="qbar-in">
+        <div class="prog"><div class="prog-t" id="progT">Questão 1 de 7</div><div class="bar"><i id="progBar"></i></div></div>
+        <div class="timer" id="timer" aria-live="off">10:00</div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="qcard">
+        <div class="qnum" id="qNum">Questão 1</div>
+        <div class="qtext" id="qText"></div>
+        <div class="opts" id="qOpts"></div>
+      </div>
+      <div class="qnav">
+        <button class="btn btn-o" id="btnPrev" type="button">◀ Anterior</button>
+        <button class="btn btn-t" id="btnNext" type="button">Próxima ▶</button>
+        <button class="btn btn-y" id="btnFinish" type="button" hidden>FINALIZAR PROVA</button>
+      </div>
+      <div class="saved" id="saved"></div>
+      <div class="dots" id="dots"></div>
+    </div>
+  </section>
+
+  <!-- resultado -->
+  <section id="scrResult" class="screen">
+    <div class="wrap">
+      <div class="res-head">
+        <div class="nm" id="rNome"></div>
+        <div class="pct" id="rPct">0%</div>
+        <div class="hits" id="rHits"></div>
+        <div class="badge" id="rBadge"></div>
+        <div class="res-note" id="rNote"></div>
+      </div>
+      <h2 style="font-size:24px;text-transform:uppercase;margin:6px 0 12px">Correção</h2>
+      <div class="items" id="rItems"></div>
+      <p class="footer">Avaliação encerrada. Não é possível refazer.</p>
+    </div>
+  </section>
+
+  <!-- anulada -->
+  <section id="scrAnnul" class="screen">
+    <div class="wrap">
+      <div class="annul">
+        <h1>PROVA ANULADA</h1>
+        <div class="pct">0%</div>
+        <div class="sub">REPROVADO POR COLA</div>
+        <div class="why" id="aWhy">Saída da página detectada</div>
+        <div class="nm" id="aNome"></div>
+      </div>
+      <p class="footer">Avaliação encerrada. Não é possível refazer.</p>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="box">
+    <h3 id="mTitle">Finalizar prova?</h3>
+    <p id="mText"></p>
+    <div class="acts"><button class="btn btn-o" id="mNo" type="button">Voltar</button><button class="btn btn-y" id="mYes" type="button">FINALIZAR</button></div>
+  </div>
+</div>
+
+<script src="config.js?v=1"></script>
+<script src="assets/api.js?v=1"></script>
+<script src="assets/quiz.js?v=1"></script>
+</body>
+</html>
