@@ -75,20 +75,21 @@
   function renderKpis() {
     const c = data.cards || {};
     const k = (l, v, cls) => '<div class="kpi ' + (cls || '') + '"><span>' + l + '</span><b>' + (v == null ? '–' : v) + '</b></div>';
-    $('kpis').innerHTML = k('Total de alunos', c.total, 'n') + k('Aprovados', c.aprovados) + k('Reprovados', c.reprovados, 'r') +
+    $('kpis').innerHTML = k('Total de alunos', c.total, 'n') + k('Tentativas', c.tentativas, 'n') + k('Aprovados', c.aprovados) + k('Reprovados', c.reprovados, 'r') +
       k('Anulados por cola', c.anulados, 'r') + k('Média geral', c.media == null ? null : c.media + '%', 'y') +
       k('Maior nota', c.maior == null ? null : c.maior + '%', 'y') + k('Menor nota', c.menor == null ? null : c.menor + '%', 'y');
   }
   const head = cols => '<thead><tr>' + cols.map(c => '<th' + (c[1] ? ' class="sort" data-s="' + c[1] + '"' : '') + '>' + c[0] + '</th>').join('') + '</tr></thead>';
+  const vez = t => (t.numero || 1) + 'ª de ' + (t.vezes || 1);
   function row(t) {
-    return '<tr class="click" data-id="' + t.id + '"><td><b>' + esc(t.nome) + '</b></td><td>' + fmtDT(t.inicio) + '</td><td>' + fmtDur(t.duracao) + '</td><td>' +
+    return '<tr class="click" data-id="' + t.id + '"><td><b>' + esc(t.nome) + '</b></td><td>' + vez(t) + '</td><td>' + fmtDT(t.inicio) + '</td><td>' + fmtDur(t.duracao) + '</td><td>' +
       (t.acertos == null ? '–' : t.acertos + '/' + t.total) + '</td><td><b>' + (t.porcentagem == null ? '–' : t.porcentagem + '%') + '</b></td><td>' + pill(t) + '</td><td>' + esc(t.motivo || '') + '</td></tr>';
   }
-  const cols = [['Nome', 'nome'], ['Data/hora', 'data'], ['Duração'], ['Acertos'], ['%', 'nota'], ['Status'], ['Motivo da anulação']];
+  const cols = [['Nome', 'nome'], ['Tentativa'], ['Data/hora', 'data'], ['Duração'], ['Acertos'], ['%', 'nota'], ['Status'], ['Motivo da anulação']];
   function bindRows(tbl) { tbl.querySelectorAll('tr.click').forEach(tr => tr.addEventListener('click', () => openDetail(tr.dataset.id))); }
   function renderLast() {
     const t = $('tLast'); const rows = (data.tentativas || []).slice(0, 8);
-    t.innerHTML = head(cols.map(c => [c[0]])) + '<tbody>' + (rows.map(row).join('') || '<tr><td colspan="7" class="muted">Nenhuma tentativa ainda.</td></tr>') + '</tbody>';
+    t.innerHTML = head(cols.map(c => [c[0]])) + '<tbody>' + (rows.map(row).join('') || '<tr><td colspan="8" class="muted">Nenhuma tentativa ainda.</td></tr>') + '</tbody>';
     bindRows(t);
   }
   function filtered() {
@@ -111,7 +112,7 @@
   }
   function renderAll() {
     const t = $('tAll'), rows = filtered();
-    t.innerHTML = head(cols) + '<tbody>' + (rows.map(row).join('') || '<tr><td colspan="7" class="muted">Nenhuma tentativa encontrada.</td></tr>') + '</tbody>';
+    t.innerHTML = head(cols) + '<tbody>' + (rows.map(row).join('') || '<tr><td colspan="8" class="muted">Nenhuma tentativa encontrada.</td></tr>') + '</tbody>';
     bindRows(t);
     t.querySelectorAll('th.sort').forEach(th => th.addEventListener('click', () => {
       const s = th.dataset.s;
@@ -143,7 +144,7 @@
   async function openDetail(id) {
     let d; try { d = await call('admin_attempt_detail', { p_id: id }); } catch (e) { return; }
     if (!d) return; current = d;
-    $('dTitle').textContent = d.nome;
+    $('dTitle').textContent = d.nome + ' · ' + vez(d) + (d.vezes > 1 ? ' tentativas' : ' tentativa');
     let h = '<p>' + pill(d) + ' &nbsp; <b>' + (d.porcentagem == null ? '–' : d.porcentagem + '%') + '</b> · ' + (d.acertos == null ? '–' : d.acertos + ' de ' + d.total + ' acertos') +
       '<br><span class="muted">Início: ' + fmtDT(d.inicio) + ' · Fim: ' + fmtDT(d.fim) + ' · Duração: ' + fmtDur(d.duracao) + '</span>' +
       (d.motivo ? '<br><b style="color:var(--red)">Motivo da anulação:</b> ' + esc(d.motivo) : '') + '</p>';
@@ -155,16 +156,15 @@
     h += '</tbody></table></div><p class="muted">As letras são as do banco de perguntas. Cada aluno viu as alternativas em outra ordem.</p>';
     h += '<h4 style="margin:12px 0 6px">Eventos de cola</h4>' + (d.eventos.length ? '<ul class="det-ev">' + d.eventos.map(e => '<li>' + fmtDT(e.horario) + ' – <b>' + esc(e.tipo) + '</b>: ' + esc(e.detalhe || '') + '</li>').join('') + '</ul>' : '<p class="muted">Nenhum evento registrado.</p>');
     $('dBody').innerHTML = h;
-    $('dRelease').hidden = !!d.liberada;
     $('mDet').classList.add('on');
   }
   $('dClose').addEventListener('click', () => $('mDet').classList.remove('on'));
   $('dPdf').addEventListener('click', () => current && pdfIndividual(current));
-  $('dRelease').addEventListener('click', () => {
-    if (!current) return;
-    confirmBox('Liberar nova tentativa?', 'A prova de ' + current.nome + ' continua no histórico, mas este aluno poderá fazer a avaliação de novo.', async () => {
-      try { await call('admin_release', { p_id: current.id }); } catch (e) { return; }
-      $('mDet').classList.remove('on'); refresh();
+  // reiniciar: apaga todas as tentativas e recomeça a contagem do zero
+  $('bReset').addEventListener('click', () => {
+    const n = data && data.tentativas ? data.tentativas.length : 0;
+    confirmBox('Reiniciar avaliação?', 'Isso apaga TODAS as ' + n + ' tentativas (notas, respostas e registros de cola) e a contagem começa do zero. As perguntas continuam salvas. Não dá para desfazer.', async () => {
+      try { const r = await call('admin_reset'); if (r && r.ok) { $('mDet').classList.remove('on'); await refresh(); } } catch (e) {}
     });
   });
   function confirmBox(t, txt, yes) {
@@ -223,8 +223,8 @@
   $('bCsv').addEventListener('click', () => {
     if (!data) return;
     const q = s => '"' + String(s == null ? '' : s).replace(/"/g, '""') + '"';
-    const lines = [['Nome', 'Início', 'Fim', 'Duração', 'Acertos', 'Total', 'Porcentagem', 'Status', 'Motivo da anulação'].map(q).join(';')];
-    filtered().forEach(t => lines.push([t.nome, fmtDT(t.inicio), fmtDT(t.fim), fmtDur(t.duracao), t.acertos, t.total, t.porcentagem == null ? '' : t.porcentagem + '%', statusTxt(t), t.motivo].map(q).join(';')));
+    const lines = [['Nome', 'Tentativa', 'Início', 'Fim', 'Duração', 'Acertos', 'Total', 'Porcentagem', 'Status', 'Motivo da anulação'].map(q).join(';')];
+    filtered().forEach(t => lines.push([t.nome, vez(t), fmtDT(t.inicio), fmtDT(t.fim), fmtDur(t.duracao), t.acertos, t.total, t.porcentagem == null ? '' : t.porcentagem + '%', statusTxt(t), t.motivo].map(q).join(';')));
     const blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'avaliacao-nr22-tentativas.csv'; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
@@ -266,16 +266,16 @@
     doc.setFont('helvetica', 'bold'); doc.setFontSize(12); doc.text('Resumo', 10, y); y += 2;
     doc.autoTable({
       startY: y + 2, theme: 'grid', styles: { fontSize: 10 }, headStyles: { fillColor: TEAL },
-      head: [['Total de alunos', 'Aprovados', 'Reprovados', 'Anulados por cola', 'Média geral', 'Maior nota', 'Menor nota']],
-      body: [[c.total || 0, c.aprovados || 0, c.reprovados || 0, c.anulados || 0, c.media == null ? '–' : c.media + '%', c.maior == null ? '–' : c.maior + '%', c.menor == null ? '–' : c.menor + '%']]
+      head: [['Alunos', 'Tentativas', 'Aprovados', 'Reprovados', 'Anulados por cola', 'Média geral', 'Maior nota', 'Menor nota']],
+      body: [[c.total || 0, c.tentativas || 0, c.aprovados || 0, c.reprovados || 0, c.anulados || 0, c.media == null ? '–' : c.media + '%', c.maior == null ? '–' : c.maior + '%', c.menor == null ? '–' : c.menor + '%']]
     });
     y = doc.lastAutoTable.finalY + 8;
     doc.text('Alunos', 10, y);
     const rows = (data.tentativas || []).slice().sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
     doc.autoTable({
       startY: y + 2, theme: 'striped', styles: { fontSize: 9 }, headStyles: { fillColor: NAVY },
-      head: [['Nome', 'Data/hora', 'Duração', 'Acertos', '%', 'Status', 'Motivo da anulação']],
-      body: rows.map(t => [t.nome, fmtDT(t.inicio), fmtDur(t.duracao), t.acertos == null ? '–' : t.acertos + '/' + t.total, t.porcentagem == null ? '–' : t.porcentagem + '%', statusTxt(t), t.motivo || ''])
+      head: [['Nome', 'Tentativa', 'Data/hora', 'Duração', 'Acertos', '%', 'Status', 'Motivo da anulação']],
+      body: rows.map(t => [t.nome, vez(t), fmtDT(t.inicio), fmtDur(t.duracao), t.acertos == null ? '–' : t.acertos + '/' + t.total, t.porcentagem == null ? '–' : t.porcentagem + '%', statusTxt(t), t.motivo || ''])
     });
     y = doc.lastAutoTable.finalY + 8;
     if (y > 250) { doc.addPage(); y = 20; }
@@ -291,7 +291,7 @@
   async function pdfIndividual(d) {
     const doc = needPdf(); if (!doc) return;
     let y = await pdfHeader(doc, 'Relatório individual – Avaliação Marcação Topográfica e Cristas (NR-22)');
-    doc.setFont('helvetica', 'bold'); doc.setFontSize(14); doc.text(d.nome, 10, y); y += 7;
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(14); doc.text(d.nome + '  (' + vez(d) + ')', 10, y); y += 7;
     doc.setFont('helvetica', 'normal'); doc.setFontSize(10);
     doc.text('Status: ' + statusTxt(d) + '   ·   Nota: ' + (d.porcentagem == null ? '–' : d.porcentagem + '%') + '   ·   Acertos: ' + (d.acertos == null ? '–' : d.acertos + ' de ' + d.total), 10, y); y += 5;
     doc.text('Início: ' + fmtDT(d.inicio) + '   ·   Fim: ' + fmtDT(d.fim) + '   ·   Duração: ' + fmtDur(d.duracao), 10, y); y += 5;

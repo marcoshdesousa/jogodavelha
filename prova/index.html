@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=1">
+<link rel="stylesheet" href="assets/style.css?v=2">
 </head>
 <body>
 <div class="stripe" aria-hidden="true"></div>
@@ -94,9 +94,7 @@
             <li><span class="ic">1</span><span><b id="rQtd">7 questões</b> de múltipla escolha (A, B, C, D)</span></li>
             <li><span class="ic">2</span><span>Tempo: <b>10 minutos</b></span></li>
             <li><span class="ic">3</span><span>Nota mínima para aprovação: <b>70%</b></span></li>
-            <li><span class="ic">4</span><span><b>Só uma tentativa</b> por pessoa</span></li>
           </ul>
-          <div class="callout">Sair da página, trocar de aba ou de aplicativo, sair da tela cheia ou tirar print = <b>prova ANULADA com nota 0</b>.</div>
         </div>
 
         <label class="check"><input type="checkbox" id="aceite"> Li e aceito as regras</label>
@@ -117,6 +115,7 @@
     </div>
     <div class="wrap">
       <div class="qcard">
+        <p class="qwarn" role="note">⚠ Sair da página, trocar de aba ou de aplicativo, sair da tela cheia ou tirar print anula a prova (nota 0).</p>
         <div class="qnum" id="qNum">Questão 1</div>
         <div class="qtext" id="qText"></div>
         <div class="opts" id="qOpts"></div>
@@ -143,7 +142,8 @@
       </div>
       <h2 style="font-size:24px;text-transform:uppercase;margin:6px 0 12px">Correção</h2>
       <div class="items" id="rItems"></div>
-      <p class="footer">Avaliação encerrada. Não é possível refazer.</p>
+      <button class="btn btn-y btn-full redo" type="button">FAZER A AVALIAÇÃO DE NOVO</button>
+      <p class="footer">SENAI × Vale · Projeto NR-22</p>
     </div>
   </section>
 
@@ -157,7 +157,8 @@
         <div class="why" id="aWhy">Saída da página detectada</div>
         <div class="nm" id="aNome"></div>
       </div>
-      <p class="footer">Avaliação encerrada. Não é possível refazer.</p>
+      <button class="btn btn-y btn-full redo" type="button">FAZER A AVALIAÇÃO DE NOVO</button>
+      <p class="footer">SENAI × Vale · Projeto NR-22</p>
     </div>
   </section>
 </main>
@@ -170,8 +171,8 @@
   </div>
 </div>
 
-<script src="config.js?v=1"></script>
-<script src="assets/api.js?v=1"></script>
-<script src="assets/quiz.js?v=1"></script>
+<script src="config.js?v=2"></script>
+<script src="assets/api.js?v=2"></script>
+<script src="assets/quiz.js?v=2"></script>
 </body>
 </html>

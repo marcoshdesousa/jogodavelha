@@ -73,6 +73,8 @@ body.in-quiz .top{display:none}
 .timer.danger{background:var(--red);color:#fff;animation:pulse 1s infinite}
 @keyframes pulse{50%{opacity:.75}}
 .qcard{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);padding:22px 18px;margin:18px 0}
+.qwarn{margin:0 0 12px;color:var(--red);font-size:13px;line-height:1.35;font-weight:700}
+.redo{margin:0 0 6px}
 .qnum{font:700 14px/1 "Public Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-d)}
 .qtext{font-size:22px;line-height:1.38;font-weight:600;margin:10px 0 18px}
 .opts{display:grid;gap:12px}

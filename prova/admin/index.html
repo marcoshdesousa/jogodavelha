@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=1">
+<link rel="stylesheet" href="../assets/style.css?v=2">
 <style>
 body{font-size:16px}
 .wrap{max-width:1180px}
@@ -99,6 +99,7 @@ body{font-size:16px}
       <button type="button" id="bRefresh">↻ Atualizar</button>
       <button type="button" id="bPdf">PDF geral</button>
       <button type="button" id="bCsv">CSV</button>
+      <button type="button" id="bReset" style="background:var(--red);color:#fff">⟲ Reiniciar avaliação</button>
     </div>
 
     <div id="tab-dash" class="tabv">
@@ -114,7 +115,7 @@ body{font-size:16px}
           <label>Status<select id="fStatus">
             <option value="">Todos</option><option value="aprovado">Aprovado</option><option value="reprovado">Reprovado</option>
             <option value="anulada_cola">Anulado por cola</option><option value="tempo_esgotado">Tempo esgotado</option>
-            <option value="em_andamento">Em andamento</option><option value="liberada">Liberada (nova tentativa)</option></select></label>
+            <option value="em_andamento">Em andamento</option></select></label>
           <label>De<input id="fDe" type="date"></label>
           <label>Até<input id="fAte" type="date"></label>
           <label>Ordenar<select id="fOrd"><option value="data">Mais recentes</option><option value="nota_desc">Maior nota</option><option value="nota_asc">Menor nota</option><option value="nome">Nome (A–Z)</option></select></label>
@@ -158,7 +159,6 @@ body{font-size:16px}
     <h3 id="dTitle">Detalhe</h3>
     <div id="dBody"></div>
     <div class="acts">
-      <button class="btn btn-o btn-s" type="button" id="dRelease">Liberar nova tentativa</button>
       <button class="btn btn-t btn-s" type="button" id="dPdf">PDF individual</button>
       <button class="btn btn-y btn-s" type="button" id="dClose">Fechar</button>
     </div>
@@ -172,8 +172,8 @@ body{font-size:16px}
 <!-- jsPDF 2.5.1 e jsPDF-AutoTable 3.8.2 (licença MIT), guardados no próprio site -->
 <script src="../assets/vendor/jspdf.umd.min.js" defer></script>
 <script src="../assets/vendor/jspdf.plugin.autotable.min.js" defer></script>
-<script src="../config.js?v=1" defer></script>
-<script src="../assets/api.js?v=1" defer></script>
-<script src="../assets/admin.js?v=1" defer></script>
+<script src="../config.js?v=2" defer></script>
+<script src="../assets/api.js?v=2" defer></script>
+<script src="../assets/admin.js?v=2" defer></script>
 </body>
 </html>

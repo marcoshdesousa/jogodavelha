@@ -63,7 +63,7 @@ Troque `logos/vale.png` e `logos/senai.png` pelos arquivos oficiais. Use PNG com
 | Tabela | Campos principais |
 |---|---|
 | `questions` | id, ordem, enunciado, alt_a…alt_d, correta, ativa |
-| `attempts` | id, nome, nome_normalizado, device_id, inicio, prazo, fim, status, acertos, total, porcentagem, aprovado, motivo_anulacao, liberada |
+| `attempts` | id, nome, nome_normalizado, numero (1ª, 2ª, 3ª tentativa), device_id, inicio, prazo, fim, status, acertos, total, porcentagem, aprovado, motivo_anulacao |
 | `attempt_questions` | ordem das questões e das alternativas sorteada para cada aluno (para corrigir) |
 | `answers` | attempt_id, question_id, marcada, correta, horario |
 | `cheat_events` | attempt_id, tipo, detalhe, horario |
@@ -95,10 +95,15 @@ Status da tentativa: `em_andamento`, `finalizada`, `tempo_esgotado`, `anulada_co
 
 O motivo e o horário ficam salvos. Também ficam bloqueados: clique direito, copiar/colar/recortar, seleção de texto, arrastar e atalhos de DevTools.
 
-**Tentativa única**
-- Nome normalizado no servidor: minúsculas, sem acento e sem espaços duplos.
-- Identificador do aparelho salvo no localStorage e em cookie.
-- Ao voltar ao site, aparece direto o resultado salvo.
+**Refazer e contagem de tentativas**
+- No fim da prova (aprovado, reprovado ou anulado) aparece o botão **"FAZER A AVALIAÇÃO DE NOVO"**.
+- Cada vez que a pessoa refaz, o servidor conta a tentativa pelo nome normalizado (minúsculas, sem acento e sem espaços duplos). No painel aparece, por exemplo, "1ª de 3", "2ª de 3", "3ª de 3".
+- Cada tentativa sorteia de novo a ordem das questões e das alternativas.
+- Ao voltar ao site, aparece o último resultado daquele aparelho (identificador salvo no localStorage e em cookie).
+
+**Aviso de anulação**
+- A tela inicial não fala de anulação.
+- O aviso aparece só depois que a prova começa: pequeno, vermelho, em cima de cada pergunta.
 
 **Admin**
 - Bloqueio de 5 min após 5 senhas erradas.
@@ -109,14 +114,13 @@ O motivo e o horário ficam salvos. Também ficam bloqueados: clique direito, co
 - Estatística por questão, com o gráfico A/B/C/D.
 - Editar, adicionar e desativar perguntas.
 - Exportar PDF geral, PDF individual e CSV.
-- Liberar nova tentativa de um aluno.
+- **Reiniciar avaliação** (botão vermelho): apaga todas as tentativas, respostas e registros de cola, e a contagem recomeça do zero. As perguntas continuam salvas.
 
 ## Limitações honestas
 
 - **iPhone:** o iPhone não permite tela cheia em sites. Nele a prova roda sem tela cheia, mas trocar de app ou aba, sair da página e recarregar continuam anulando.
 - **Print pelos botões do celular:** nenhum site consegue detectar o print feito com os botões físicos do celular. Se o print abrir a tela de edição e o aluno sair da página, a prova é anulada.
 - **Internet caindo:** se a internet do aluno cair por mais de 45 segundos durante a prova, o servidor entende que a página foi fechada e anula.
-- **Aparelho compartilhado:** cada aparelho faz uma prova. Se dois alunos precisarem usar o mesmo computador, o admin usa "Liberar nova tentativa" na prova do primeiro.
 - **Gabarito:** o gabarito fica só no banco. Por isso o `schema.sql` **não** foi colocado no GitHub (o repositório é público). Guarde esse arquivo com você.
 
 ## Arquivos do site
